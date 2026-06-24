@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="Free Instagram video downloader. Download Reels, videos and stories without login. Fast, secure and high quality." />
+  <title>InstaSave · Free Instagram Video Downloader</title>
+  <!-- Google Font & Font Awesome for clean icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #f9f3f0 0%, #fceef5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+      color: #2d1e28;
+    }
+
+    /* main card – soft glass morphism with warm white */
+    .container {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(255, 250, 248, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: #fffbf7;
+      box-shadow: 0 25px 50px -10px rgba(180, 120, 130, 0.25), 0 0 0 1px rgba(255, 245, 240, 0.8);
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* subtle gradient accent */
+    .accent-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #ffd9e4, #ffdfd3);
+      color: #b13e5c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 1.3rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(220, 130, 140, 0.2);
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c43a56, #b34168);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    h1 i {
+      background: none;
+      -webkit-text-fill-color: #d9486a;
+      font-size: 2.2rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #6e4e5e;
+      margin-bottom: 2rem;
+      font-weight: 450;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      background: #fff0f3;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .subhead i {
+      color: #d94f6e;
+      font-size: 1rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .url-input-wrapper {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1.5px solid #fad1db;
+      border-radius: 60px;
+      padding: 0.2rem 0.2rem 0.2rem 1.6rem;
+      box-shadow: 0 8px 18px rgba(200, 120, 130, 0.12);
+      transition: all 0.25s;
+      background: #fffdfc;
+    }
+
+    .url-input-wrapper:focus-within {
+      border-color: #e8436e;
+      box-shadow: 0 10px 22px rgba(220, 90, 110, 0.2);
+    }
+
+    .url-input-wrapper i {
+      color: #c45b73;
+      font-size: 1.2rem;
+      margin-right: 0.4rem;
+    }
+
+    #url {
+      width: 100%;
+      border: none;
+      padding: 1rem 0.5rem 1rem 0.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      background: transparent;
+      outline: none;
+      color: #38242c;
+      letter-spacing: 0.2px;
+    }
+
+    #url::placeholder {
+      color: #ba9ba6;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    .paste-btn {
+      background: #fbe4ea;
+      border: none;
+      color: #b33b57;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-left: 0.3rem;
+      transition: 0.2s;
+      white-space: nowrap;
+      background: #ffedf2;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .paste-btn:hover {
+      background: #fdd8e3;
+      color: #a12f4a;
+    }
+
+    .download-btn {
+      background: #e8435f;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 0.95rem 2.6rem;
+      border-radius: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(115deg, #e43f5a, #d6336c);
+      box-shadow: 0 12px 24px -8px rgba(220, 70, 100, 0.4);
+      transition: all 0.25s ease;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 0.3rem;
+      width: auto;
+      min-width: 200px;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(115deg, #d63250, #bd2b5c);
+      box-shadow: 0 18px 28px -8px rgba(200, 50, 80, 0.5);
+      transform: scale(1.02);
+    }
+
+    .download-btn:active {
+      transform: scale(0.97);
+    }
+
+    .result-box {
+      margin-top: 1.8rem;
+      padding: 1.2rem 1rem;
+      background: #fff7f9;
+      border-radius: 1.8rem;
+      font-weight: 500;
+      color: #4d2e3a;
+      transition: 0.2s;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #efc9d3;
+      background: #fffafc;
+      word-break: break-word;
+    }
+
+    .ad-placeholder {
+      margin-top: 2rem;
+      background: #faf0f3;
+      border-radius: 1.5rem;
+      padding: 1.3rem 1rem;
+      color: #8d6b77;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid #f9dce4;
+      background: #fff5f7;
+      font-size: 0.9rem;
+      letter-spacing: 0.2px;
+    }
+
+    .ad-placeholder i {
+      font-size: 1.1rem;
+      color: #c95b73;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 1.8rem 0 0.8rem;
+      flex-wrap: wrap;
+      color: #6b4b57;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .features span {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .features i {
+      color: #d94f6e;
+    }
+
+    @media (max-width: 450px) {
+      .container {
+        padding: 1.8rem 1.2rem;
+      }
+      .url-input-wrapper {
+        padding-left: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-badge">
+      <i class="fas fa-circle" style="font-size: 0.5rem; margin-right: 0.4rem; color: #e8435f;"></i> 
+      FREE · NO LOGIN
+    </div>
+
+    <h1>
+      <i class="fab fa-instagram"></i> InstaSave
+    </h1>
+    <div class="subhead">
+      <i class="fas fa-film"></i> Paste Reel or Video link
+    </div>
+
+    <div class="input-group">
+      <div class="url-input-wrapper">
+        <i class="fas fa-link"></i>
+        <input type="text" id="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off" />
+        <button class="paste-btn" id="pasteBtn" type="button"><i class="far fa-clipboard"></i> Paste</button>
+      </div>
+      
+      <button class="download-btn" id="downloadBtn">
+        <i class="fas fa-download"></i> Download
+      </button>
+    </div>
+
+    <!-- result display area -->
+    <div id="result" class="result-box">
+      <span style="color: #b98b97;"><i class="far fa-arrow-alt-circle-up" style="margin-right: 0.4rem;"></i>Your video will appear here</span>
+    </div>
+
+    <!-- friendly features row -->
+    <div class="features">
+      <span><i class="fas fa-bolt"></i> Fast</span>
+      <span><i class="fas fa-shield-alt"></i> Secure</span>
+      <span><i class="fas fa-hd"></i> HD Quality</span>
+    </div>
+
+    <!-- Ad placeholder as requested (Google AdSense style) -->
+    <div class="ad-placeholder">
+      <i class="fas fa-ad"></i> Ad Space · Google AdSense
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const urlInput = document.getElementById('url');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const pasteBtn = document.getElementById('pasteBtn');
+      const resultDiv = document.getElementById('result');
+
+      // Helper to extract Instagram reel/video ID (supports multiple formats)
+      function extractInstagramId(inputUrl) {
+        if (!inputUrl) return null;
+        // patterns: /reel/{id}, /p/{id}, /tv/{id}, /reels/{id}, also handle query params
+        const patterns = [
+          /\/reel\/([^\/?&#]+)/,
+          /\/p\/([^\/?&#]+)/,
+          /\/tv\/([^\/?&#]+)/,
+          /\/reels\/([^\/?&#]+)/
+        ];
+        for (let pattern of patterns) {
+          const match = inputUrl.match(pattern);
+          if (match && match[1]) {
+            return match[1];
+          }
+        }
+        // fallback: if url contains instagram.com and something after / 
+        try {
+          const urlObj = new URL(inputUrl);
+          const pathParts = urlObj.pathname.split('/').filter(Boolean);
+          if (pathParts.length >= 2 && ['reel', 'p', 'tv', 'reels'].includes(pathParts[0])) {
+            return pathParts[1];
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      // Update UI with status / message
+      function showMessage(htmlContent, isError = false) {
+        if (resultDiv) {
+          resultDiv.innerHTML = htmlContent;
+          // subtle color hint for error vs normal
+          if (isError) {
+            resultDiv.style.color = '#b13e5c';
+          } else {
+            resultDiv.style.color = '#4d2e3a';
+          }
+        }
+      }
+
+      // Simulate fetching / backend placeholder (as frontend demo)
+      function processDownload() {
+        const rawUrl = urlInput.value.trim();
+        if (!rawUrl) {
+          showMessage('<i class="fas fa-exclamation-circle"></i> Please enter an Instagram URL', true);
+          return;
+        }
+
+        const videoId = extractInstagramId(rawUrl);
+        if (!videoId) {
+          showMessage('<i class="fas fa-times-circle"></i> Invalid Instagram Reel/Video URL. Use a link like instagram.com/reel/...', true);
+          return;
+        }
+
+        // Friendly loading state with extracted ID
+        showMessage(`
+          <div style="display:flex; align-items:center; justify-content:center; gap:0.5rem; flex-wrap: wrap;">
+            <i class="fas fa-spinner fa-pulse" style="color:#d94f6e;"></i> 
+            <span><strong>Fetching video</strong> <span style="color:#a12f4a;">@${videoId}</span> …</span>
+          </div>
+          <div style="font-size:0.8rem; margin-top:0.5rem; color:#886b77;">
+            <i class="fas fa-info-circle"></i> Backend API needed for actual download.
+          </div>
+        `);
+
+        // Simulate backend delay (demo purposes)
+        setTimeout(() => {
+          // Since actual download requires backend, show demo message as specified
+          showMessage(`
+            <div style="display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
+              <span style="font-weight:600;"><i class="far fa-check-circle" style="color:#2e7d32;"></i> Video ready (demo)</span>
+              <span style="font-size:0.85rem; background:#fbe4ea; padding:0.3rem 1rem; border-radius:20px;">
+                ID: ${videoId}
+              </span>
+              <span style="font-size:0.8rem; color:#7b5d67; margin-top:0.2rem;">
+                ⚡ Backend deployment required to complete download.
+              </span>
+              <span style="font-size:0.7rem; color:#a58b94;">
+                This frontend is ready · connect API from GitHub.
+              </span>
+            </div>
+          `, false);
+        }, 1500);
+      }
+
+      // Paste from clipboard
+      async function handlePaste() {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            urlInput.value = text.trim();
+            // optional: trigger download automatically? better to let user click.
+            // just focus on input
+            urlInput.focus();
+            // show gentle feedback
+            showMessage('<i class="fas fa-clipboard-check"></i> Link pasted! Click Download', false);
+          } else {
+            showMessage('<i class="far fa-clipboard"></i> Clipboard empty', true);
+          }
+        } catch (err) {
+          // fallback: focus input and ask to paste manually
+          urlInput.focus();
+          showMessage('<i class="fas fa-exclamation-triangle"></i> Allow clipboard access or paste manually', true);
+        }
+      }
+
+      // Event listeners
+      downloadBtn.addEventListener('click', processDownload);
+
+      pasteBtn.addEventListener('click', handlePaste);
+
+      // Allow Enter key to trigger download
+      urlInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          processDownload();
+        }
+      });
+
+      // Clear default message on focus (optional)
+      urlInput.addEventListener('focus', () => {
+        // keep result neutral unless user had error
+      });
+
+      // Initial subtle message
+      showMessage('<span style="color:#b18b98;"><i class="far fa-smile"></i> Ready to download Instagram videos</span>', false);
+    })();
+  </script>
+</body>
+  </html>
